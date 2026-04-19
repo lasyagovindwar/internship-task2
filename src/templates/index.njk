@@ -1,0 +1,49 @@
+{# src/templates/index.njk — Main page, extends base layout #}
+{% extends "base.njk" %}
+
+{% block content %}
+
+  {# ── Hero ────────────────────────────────────────────────── #}
+  {% include "partials/hero.njk" %}
+
+  {# ── Overview ────────────────────────────────────────────── #}
+  <section class="section" id="overview" aria-labelledby="overview-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-icon">{{ overview.icon }}</span>
+        <h2 id="overview-heading" class="section-title">{{ overview.title }}</h2>
+        <div class="section-divider" aria-hidden="true"></div>
+      </div>
+      <div class="overview-card">
+        <div class="overview-card__accent" aria-hidden="true"></div>
+        <p class="overview-card__text">{{ overview.content }}</p>
+        <div class="overview-card__tags">
+          <span class="tag">HTML5</span>
+          <span class="tag">CSS3</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Git</span>
+          <span class="tag">Deployment</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {# ── Tech Stack ──────────────────────────────────────────── #}
+  {% include "partials/tech-stack.njk" %}
+
+  {# ── Requirements ────────────────────────────────────────── #}
+  {% include "partials/requirements.njk" %}
+
+  {# ── Deliverables ────────────────────────────────────────── #}
+  {% include "partials/deliverables.njk" %}
+
+  {# ── Evaluation Criteria ─────────────────────────────────── #}
+  {% include "partials/evaluation.njk" %}
+
+  {# ── Timeline ────────────────────────────────────────────── #}
+  {% include "partials/timeline.njk" %}
+
+  {# ── Useful Links ────────────────────────────────────────── #}
+  {% include "partials/links.njk" %}
+
+{% endblock %}

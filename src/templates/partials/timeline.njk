@@ -1,0 +1,23 @@
+{# src/templates/partials/timeline.njk #}
+<section class="section section--alt" id="timeline" aria-labelledby="tl-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-icon">{{ timeline.icon }}</span>
+      <h2 id="tl-heading" class="section-title">{{ timeline.title }}</h2>
+      <div class="section-divider" aria-hidden="true"></div>
+    </div>
+
+    <ol class="timeline" aria-label="Project timeline">
+      {% for step in timeline.steps %}
+      <li class="timeline__item" style="--i: {{ loop.index }}">
+        <div class="timeline__dot" aria-hidden="true"></div>
+        <div class="timeline__content">
+          <span class="timeline__day">{{ step.day }}</span>
+          <h3 class="timeline__label">{{ step.label }}</h3>
+          <p class="timeline__detail">{{ step.detail }}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>

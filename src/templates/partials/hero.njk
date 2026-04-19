@@ -1,0 +1,27 @@
+{# src/templates/partials/hero.njk #}
+<section class="hero" aria-label="Hero section">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-orb hero-orb--1"></div>
+    <div class="hero-orb hero-orb--2"></div>
+    <div class="hero-orb hero-orb--3"></div>
+    <div class="hero-grid"></div>
+  </div>
+
+  <div class="container hero-content">
+    <span class="hero-badge animate-fade-in">{{ hero.badge }}</span>
+    <h1 class="hero-title animate-slide-up">
+      {{ hero.title }}
+      <span class="hero-title-accent">Document</span>
+    </h1>
+    <p class="hero-subtitle animate-slide-up" style="animation-delay: 0.15s">
+      {{ hero.subtitle }}
+    </p>
+    <p class="hero-description animate-slide-up" style="animation-delay: 0.25s">
+      {{ hero.description }}
+    </p>
+    <div class="hero-cta animate-slide-up" style="animation-delay: 0.35s">
+      <a href="#overview" class="btn btn--primary">View Tasks</a>
+      <a href="#deliverables" class="btn btn--ghost">See Deliverables</a>
+    </div>
+  </div>
+</section>

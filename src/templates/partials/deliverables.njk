@@ -1,0 +1,21 @@
+{# src/templates/partials/deliverables.njk #}
+<section class="section section--alt" id="deliverables" aria-labelledby="del-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-icon">{{ deliverables.icon }}</span>
+      <h2 id="del-heading" class="section-title">{{ deliverables.title }}</h2>
+      <div class="section-divider" aria-hidden="true"></div>
+    </div>
+
+    <div class="del-grid">
+      {% for item in deliverables.items %}
+      <div class="del-card" style="--i: {{ loop.index }}">
+        <div class="del-card__icon-wrap" aria-hidden="true">{{ item.icon }}</div>
+        <h3 class="del-card__label">{{ item.label }}</h3>
+        <p class="del-card__desc">{{ item.description }}</p>
+        <div class="del-card__tag">Required</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

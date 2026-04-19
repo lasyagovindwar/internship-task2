@@ -1,0 +1,51 @@
+{# src/templates/base.njk — Master layout #}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Internship Task Document – Frontend Development Program" />
+  <title>{{ site.title }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../src/assets/css/main.css" />
+</head>
+<body>
+
+  {# ── Noise overlay for texture ── #}
+  <div class="noise" aria-hidden="true"></div>
+
+  {# ── Navigation ── #}
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <span class="nav-logo">📋 Task Doc</span>
+      <ul class="nav-links">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#requirements">Requirements</a></li>
+        <li><a href="#deliverables">Deliverables</a></li>
+        <li><a href="#timeline">Timeline</a></li>
+      </ul>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  {# ── Main content injected by child templates ── #}
+  <main id="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  {# ── Footer ── #}
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <p class="footer-note">{{ footer.note }}</p>
+      <p class="footer-contact">{{ footer.contact }}</p>
+      <p class="footer-copy">&copy; {{ site.year }} Internship Program. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../src/assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{# src/templates/partials/requirements.njk #}
+<section class="section" id="requirements" aria-labelledby="req-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-icon">{{ requirements.icon }}</span>
+      <h2 id="req-heading" class="section-title">{{ requirements.title }}</h2>
+      <div class="section-divider" aria-hidden="true"></div>
+    </div>
+
+    <div class="req-accordion" role="list">
+      {% for section in requirements.sections %}
+      <div class="req-panel" role="listitem">
+        <button
+          class="req-panel__trigger"
+          aria-expanded="false"
+          aria-controls="req-body-{{ loop.index }}"
+        >
+          <span class="req-panel__number">{{ loop.index | string | replace("1","01") | replace("2","02") | replace("3","03") | replace("4","04") }}</span>
+          <span class="req-panel__label">{{ section.subtitle }}</span>
+          <span class="req-panel__chevron" aria-hidden="true">›</span>
+        </button>
+        <div class="req-panel__body" id="req-body-{{ loop.index }}" hidden>
+          <ul class="req-list">
+            {% for item in section.items %}
+            <li class="req-list__item">
+              <span class="req-list__bullet" aria-hidden="true">▸</span>
+              {{ item }}
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,21 @@
+{# src/templates/partials/tech-stack.njk #}
+<section class="section section--alt" id="tech-stack" aria-labelledby="tech-stack-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-icon">{{ techStack.icon }}</span>
+      <h2 id="tech-stack-heading" class="section-title">{{ techStack.title }}</h2>
+      <div class="section-divider" aria-hidden="true"></div>
+    </div>
+
+    <div class="tech-grid">
+      {% for item in techStack.items %}
+      <div class="tech-card" style="--i: {{ loop.index }}">
+        <div class="tech-card__icon">{{ item.icon }}</div>
+        <h3 class="tech-card__name">{{ item.name }}</h3>
+        <p class="tech-card__desc">{{ item.description }}</p>
+        <div class="tech-card__glow" aria-hidden="true"></div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

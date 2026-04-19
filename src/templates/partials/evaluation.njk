@@ -1,0 +1,30 @@
+{# src/templates/partials/evaluation.njk #}
+<section class="section" id="evaluation" aria-labelledby="eval-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-icon">{{ evaluation.icon }}</span>
+      <h2 id="eval-heading" class="section-title">{{ evaluation.title }}</h2>
+      <div class="section-divider" aria-hidden="true"></div>
+    </div>
+
+    <div class="eval-wrapper">
+      {% for item in evaluation.criteria %}
+      <div class="eval-row" style="--accent: {{ item.color }}; --i: {{ loop.index }}">
+        <div class="eval-row__meta">
+          <span class="eval-row__label">{{ item.label }}</span>
+          <span class="eval-row__desc">{{ item.description }}</span>
+        </div>
+        <div class="eval-row__bar-wrap" role="progressbar" aria-valuenow="{{ item.weight }}" aria-valuemin="0" aria-valuemax="100" aria-label="{{ item.label }}: {{ item.weight }}%">
+          <div class="eval-row__bar" style="--w: {{ item.weight }}%"></div>
+        </div>
+        <span class="eval-row__weight">{{ item.weight }}%</span>
+      </div>
+      {% endfor %}
+
+      <div class="eval-total">
+        <span>Total</span>
+        <span>100%</span>
+      </div>
+    </div>
+  </div>
+</section>
